@@ -1,6 +1,6 @@
 {
   "name": "@bdelanghe/synoptic-github",
-  "version": "2.1.7",
+  "version": "2.2.8",
   "exports": {
     ".": "./schema.ts",
     "./render": "./render.ts",

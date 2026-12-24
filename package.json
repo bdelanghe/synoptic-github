@@ -1,6 +1,6 @@
 {
   "name": "synoptic-github",
-  "version": "2.1.7",
+  "version": "2.2.8",
 "type": "module",
   "description": "Regenerate a profile README from your GitHub repositories, grouped by self-labeled topic. Bun + Zod.",
   "scripts": {
