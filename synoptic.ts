@@ -1,13 +1,14 @@
 #!/usr/bin/env bun
-// synoptic-github — one corpus, three modes:
+// synoptic-github — one corpus, four modes:
 //   render   (default) GitHub corpus → a clean, topic-grouped README
 //   validate           lint repos against the contract (vocabulary + hygiene); exits non-zero on errors
 //   suggest            deterministic topic suggestions (keyword rules) for untagged repos, as gh commands
+//   status             a freshness-stamped fleet board (CI + open PRs/issues) instead of the README
 //
 // Pipeline: fetch → normalize → validate shape (Zod) → dispatch on mode.
 // Env: GITHUB_TOKEN (required) · GROUP_BY=topic|language|none · OUT=README.md
 //      SOURCE_DATE_EPOCH (reproducible stamp) · GITHUB_SHA (provenance) · STRICT=1 (validate fails on warnings)
-// Usage: bun synoptic.ts [render|validate|suggest]
+// Usage: bun synoptic.ts [render|validate|suggest|status]
 import { readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -191,6 +192,6 @@ if (MODE === "validate") {
     console.log(`✓ wrote ${OUT} — ${shownCount}/${corpus.repos.length} repos, grouped by ${GROUP_BY}, stamped ${corpus.provenance.version}`);
   }
 } else {
-  console.error(`✗ unknown mode '${MODE}' (use: render | validate | suggest)`);
+  console.error(`✗ unknown mode '${MODE}' (use: render | validate | suggest | status)`);
   process.exit(2);
 }
